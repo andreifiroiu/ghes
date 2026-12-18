@@ -8,9 +8,9 @@ sqlite/PostgreSQL split.** Tests run on sqlite in-memory while production runs P
 so a green suite is not proof a query works — and a wrong query's user-facing symptom is
 a silently empty event list.
 
-**Stack:** Laravel 13.30 · PHP 8.4 · Inertia v3 + React 19 + Tailwind v4 (hand-rolled
+**Stack:** Laravel 13.48 · PHP 8.6 · Inertia v3 + React 19 + Tailwind v4 (hand-rolled
 shadcn-style primitives in `resources/js/Components/ui/`) · PostgreSQL + Redis/Horizon ·
-Meilisearch via Scout · Pest 4 · Sanctum for the versioned `/api/v1` (see `openapi/v1.yaml`).
+Meilisearch via Scout · Pest 5 · Sanctum for the versioned `/api/v1` (see `openapi/v1.yaml`).
 
 **CI runs on every PR** (`.github/workflows/ci.yml`). Four jobs, **all blocking**:
 Pint on the branch's changed files plus PHPStan at zero errors; Pest on sqlite;
@@ -62,11 +62,10 @@ the three DTOs, `ProfileScorer`). `--dirty` is the only way to get a meaningful 
 `SCOUT_DRIVER=null`, and those lines are **active** — `RefreshDatabase` cannot reach the
 dev Postgres database (`bf_ghes`). Safe, but it is the source of the first trap below.
 
-- Pest 4 exclusively. PHPUnit 12 is installed only as Pest's engine — never PHPUnit syntax.
+- Pest 5 exclusively. PHPUnit 13 is installed only as Pest's engine — never PHPUnit syntax.
 - `tests/Pest.php` applies `RefreshDatabase` to `Feature` only; `tests/Unit` gets no DB.
 - Affected: `php artisan test --compact <path>` or `--filter=<name>`.
-- Full: `php artisan test --compact` — ~100s, currently **1119 passed, 1 skipped** on `main`
-  (more on the open API branches). One
+- Full: `php artisan test --compact` — ~100s, currently **1545 passed, 1 skipped** on `main`. One
   long-standing skip is expected; "1 skipped" is green.
 - `phpunit.xml` also forces `MAIL_MAILER=array`, so no test can send real mail.
 - Fixtures: seven factories (Event, User, UserEventReaction, ChatMessage, DiscoveryLog,
@@ -171,6 +170,14 @@ internal-only writes nothing, which is a valid outcome.
   and asserts unconditionally. **`1 risky` in `tests/Feature/Services/Recommendation` is
   no longer expected** — if you see it, it is a new one. The underlying trap stands: a
   test whose only assertion is inside an `if` reports risky, not failed.
+
+- **The app refuses to boot on a PHP older than composer's `php` floor (`^8.6`).**
+  Composer's `vendor/composer/platform_check.php` fatals with *"Your Composer
+  dependencies require a PHP version >= 8.6.0"* — every `artisan` call and every
+  request, not just `composer install`. Locally that means Herd's global PHP (or the
+  site's isolated version) must be 8.6; in production, Forge's CLI, FPM and the Horizon
+  daemon must all be on 8.6 before the deploy. CI runs the suite with `--parallel`
+  (paratest), so a paratest that does not accept the runtime PHP blocks the whole job.
 
 ## Conventions worth knowing
 

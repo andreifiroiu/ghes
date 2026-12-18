@@ -6,7 +6,7 @@ Ghes is a personalized local event discovery platform. It scrapes events from mu
 
 ## Tech Stack
 
-- **Backend:** Laravel 13, PHP 8.4 (composer requires ^8.3)
+- **Backend:** Laravel 13, PHP 8.6 (composer requires ^8.6)
 - **Frontend:** React 19 + Inertia.js v3 + hand-rolled shadcn-style primitives (`resources/js/Components/ui/`) + Tailwind CSS v4
 - **Database:** PostgreSQL 16
 - **Cache / Queue broker:** Redis 7
@@ -438,7 +438,7 @@ The Laravel Boost guidelines are specifically curated by Laravel maintainers for
 
 This application is a Laravel application and its main Laravel ecosystems package & versions are below. You are an expert with them all. Ensure you abide by these specific packages & versions.
 
-- php - 8.4
+- php - 8.6
 - inertiajs/inertia-laravel (INERTIA_LARAVEL) - v3
 - laravel/framework (LARAVEL) - v13
 - laravel/horizon (HORIZON) - v5
@@ -449,8 +449,8 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/mcp (MCP) - v0
 - laravel/pail (PAIL) - v1
 - laravel/pint (PINT) - v1
-- pestphp/pest (PEST) - v4
-- phpunit/phpunit (PHPUNIT) - v12
+- pestphp/pest (PEST) - v5
+- phpunit/phpunit (PHPUNIT) - v13
 - @inertiajs/react (INERTIA_REACT) - v3
 - react (REACT) - v19
 - tailwindcss (TAILWINDCSS) - v4
