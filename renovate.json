@@ -1,6 +1,45 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "github>andreifiroiu/renovate-config"
+  ],
+  "description": [
+    "Policy: the shared preset, https://github.com/andreifiroiu/renovate-config. Below is only what is specific to this repo.",
+    "Constraints: Renovate otherwise uses the newest tools, and npm 12 refuses lock files that hold @tailwindcss/oxide-wasm32-wasi (EALLOWREMOTE). CI and production run PHP 8.6 and Node 22.",
+    "Schedule: the Mend app rarely runs here (no run was seen on any Monday or Tuesday from 1 to 22 December 2026), so the preset's schedule would open nothing."
+  ],
+  "schedule": [
+    "at any time"
+  ],
+  "lockFileMaintenance": {
+    "schedule": [
+      "* * 1-7 * *"
+    ]
+  },
+  "constraints": {
+    "node": "22",
+    "npm": "^10",
+    "php": "8.6.*"
+  },
+  "packageRules": [
+    {
+      "description": "The versions under constraints above are set by hand, to match CI and production.",
+      "matchDepTypes": [
+        "tool-constraint"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Each Pest release accepts one exact PHPUnit, so PHPUnit moves with Pest. Alone it cannot install and would block the weekly tooling PR.",
+      "matchPackageNames": [
+        "phpunit/phpunit"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    }
   ]
 }
